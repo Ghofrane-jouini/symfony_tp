@@ -1,0 +1,36 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Borrowing by Book{% endblock %}
+
+{% block body %}
+<h1>Search borrowings by book</h1>
+
+{{ form_start(form) }}
+{{ form_widget(form) }}
+<button class="btn btn-primary">Search</button>
+{{ form_end(form) }}
+
+{% if borrowings is not empty %}
+<table class="table table-striped mt-3">
+    <thead>
+        <tr>
+            <th>Student surname</th>
+            <th>Date borrowed</th>
+            <th>Book returned</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for borrowing in borrowings %}
+        <tr>
+            <td>{{ borrowing.student.surname }}</td>
+            <td>{{ borrowing.dateBorrowed ? borrowing.dateBorrowed|date('Y-m-d') : '' }}</td>
+            <td>{{ borrowing.bookReturned ? 'Yes' : 'No' }}</td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+{% endif %}
+
+<div>&nbsp;</div>
+<a href="{{ path('app_borrowing_index') }}" class="btn btn-secondary">back to list</a>
+{% endblock %}
